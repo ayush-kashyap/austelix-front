@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 function TableOfContents({ headings }) {
   const [activeId, setActiveId] = useState(headings[0]?.id);
@@ -32,17 +32,18 @@ function TableOfContents({ headings }) {
     e.preventDefault();
     const el = document.getElementById(id);
     if (el) {
-      window.scrollTo({ top: el.offsetTop - 100, behavior: "smooth" });
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       setActiveId(id);
     }
   };
 
   return (
     <nav aria-label="Table of contents" className="text-sm">
-      <p className="text-xs font-bold tracking-[0.16em] uppercase text-zinc-500 mb-4">
+      <p className="mb-4 font-bold">
         On this page
       </p>
-      <ul className="space-y-1 border-l border-[#1A1A1A]">
+      <ul className="space-y-1 border-l border-line">
         {headings.map(({ id, text }) => (
           <li key={id}>
             <a
@@ -50,8 +51,8 @@ function TableOfContents({ headings }) {
               onClick={(e) => handleClick(e, id)}
               className={`block -ml-px border-l-2 pl-4 py-1.5 leading-snug transition-colors ${
                 activeId === id
-                  ? "border-[#C70A0E] text-secondary font-medium"
-                  : "border-transparent text-zinc-400 hover:text-white"
+                  ? "border-brand font-bold text-ink"
+                  : "border-transparent text-ink-2 hover:text-ink"
               }`}
             >
               {text}

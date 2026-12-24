@@ -1,316 +1,199 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+   Austelix 2.0 theme tokens: the single source for theme colours.
+   Use through Tailwind: bg-canvas, bg-surface, text-ink, border-line…
+   ===================================================================== */
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
+  --ax-canvas: #f7f7f7;
+  --ax-surface: #ffffff;
+  --ax-surface-2: #eeeeee;
+  --ax-ink: #111111;
+  --ax-ink-2: #666666;
+  --ax-ink-3: #888888;
+  --ax-line: #dcdcdc;
+  --ax-brand: #c70a0e;
+  --ax-brand-hover: #a5080b;
+  --ax-brand-text: #c70a0e; /* red at small text sizes */
+  --ax-panel-shadow: 0 1px 2px rgb(17 17 17 / 0.05), 0 28px 56px -28px rgb(17 17 17 / 0.35);
+}
+
+.dark {
+  --ax-canvas: #101010;
+  --ax-surface: #1a1a1a;
+  --ax-surface-2: #242424;
+  --ax-ink: #f5f5f5;
+  --ax-ink-2: #a3a3a3;
+  --ax-ink-3: #777777;
+  --ax-line: #303030;
+  --ax-brand: #e3262b;
+  --ax-brand-hover: #c91d22;
+  --ax-brand-text: #f4595d;
+  --ax-panel-shadow: 0 28px 56px -24px rgb(0 0 0 / 0.8);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --secondary-color: #C70A0E;
-  --font-sans: var(--font-montserrat);
-  --font-dm-sans: var(--font-dm-sans);
-  --font-plus-jakarta-sans: var(--font-plus-jakarta-sans);
+  --color-canvas: var(--ax-canvas);
+  --color-surface: var(--ax-surface);
+  --color-surface-2: var(--ax-surface-2);
+  --color-ink: var(--ax-ink);
+  --color-ink-2: var(--ax-ink-2);
+  --color-ink-3: var(--ax-ink-3);
+  --color-line: var(--ax-line);
+  --color-brand: var(--ax-brand);
+  --color-brand-hover: var(--ax-brand-hover);
+  --color-brand-text: var(--ax-brand-text);
+  --font-manrope: var(--font-manrope-face);
+  --shadow-panel: var(--ax-panel-shadow);
 }
 
 body {
-  background: var(--background);
-  
-  color: var(--foreground);
-  font-family: var(--font-montserrat), sans-serif;
-}
-
-.bg-secondary{
-background-color: var(--secondary-color);
-}
-.text-secondary{
-  color: var(--secondary-color);
-  }
-.bg-white-100{
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-@property --gradient-percent {
-  syntax: '<percentage>';
-  initial-value: 25%;
-  inherits: false;
-}
-
-@property --gradient-gray {
-  syntax: '<color>';
-  initial-value: rgb(40, 40, 40);
-  inherits: false;
-}
-
-.bg-gradient-border {
-  --gradient-percent: 25%;
-  --gradient-gray: rgb(30, 30, 30);
-  background: linear-gradient(
-
-  35deg,
-    rgba(199, 10, 14, 1) 0%,
-    var(--gradient-gray) var(--gradient-percent)
-  );
-  transition: --gradient-percent 300ms linear, all 300ms linear, ;
-}
-
-.bg-gradient-border:hover {
-  --gradient-percent: 99%;
-  transform: scale(1.02);
-  box-shadow: 0 0 25px rgba(199, 10, 14, 0.3);
-}
-
-.red-shadow{
-  box-shadow: 0 0 15px rgba(199, 10, 14, 1) ;
-}
-.bg-glass-gradient{
-  background: linear-gradient(
-    135deg,
-    rgba(199, 10, 14, 0.5) 0%,
-    /* rgba(255, 255, 255, 0.5) 0%, */
-    rgba(0, 0, 0, 0.1) 30%
-  );
-  backdrop-filter: blur(1px);
-}
-.bg-main{
-  background :url('/bg-austelix.png');
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-
-}
-.sliding-animation > div{
-  transition: all 300ms linear;
-}
-.sliding-animation{
-  transition: all 300ms linear;
-}
-
-.sliding-animation:hover  div{
-  color: var(--secondary-color) ;
-  background: white;
-  
-
-  transform: translateX(0.5rem);
-  /* animation: sliding 3s linear infinite; */
-}
-.sliding-animation:hover {
-  box-shadow: 0 0 25px rgba(199, 10, 14, 1);
-}
-.decoration-secondary{
-  text-decoration-color: var(--secondary-color);
-}
-.number-bg {
-  background: linear-gradient(
-    180deg,
-    rgba(255,255,255,0.15) 0%,
-    rgba(255,255,255,0.02) 100%
-  );
-
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.border-secondary{
-  border-color: var(--secondary-color);
-}
-.backdrop-shadow-white{
-  filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));
-}
-/* =====================================================================
-   Additions for the new homepage sections.
-   Append this block to the END of src/app/globals.css.
-   Everything here uses --secondary-color, so it stays on-brand.
-   ===================================================================== */
-
-/* 1. Philosophy spine â€” the rail brightens left -> right (DiscoverBuildImpact) */
-.spine-rail {
-  position: absolute;
-  top: 26px;
-  left: 8%;
-  right: 8%;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    rgba(199, 10, 14, 0.12),
-    rgba(199, 10, 14, 0.5),
-    var(--secondary-color)
-  );
-}
-.spine-rail::after {
-  content: "";
-  position: absolute;
-  right: -2px;
-  top: -3px;
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: var(--secondary-color);
-  box-shadow: 0 0 14px 3px var(--secondary-color);
-}
-
-/* 2. Ambient red glows (WhyWeExist + FinalCta) */
-.glow-radial-right::before {
-  content: "";
-  position: absolute;
-  top: -30%;
-  right: -10%;
-  width: 55%;
-  height: 120%;
-  background: radial-gradient(circle, rgba(199, 10, 14, 0.16), transparent 62%);
-  pointer-events: none;
-}
-.glow-radial-center::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, rgba(199, 10, 14, 0.28), transparent 60%);
-  pointer-events: none;
-}
-
-/* 3. Angular bracket frame â€” echoes the AX mark's slashes (AboutUsSection) */
-.bracket-frame::before,
-.bracket-frame::after {
-  content: "";
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  z-index: 1;
-}
-.bracket-frame::before {
-  top: -1px;
-  left: -1px;
-  border-top: 3px solid var(--secondary-color);
-  border-left: 3px solid var(--secondary-color);
-  border-top-left-radius: 22px;
-}
-.bracket-frame::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 3px solid var(--secondary-color);
-  border-right: 3px solid var(--secondary-color);
-  border-bottom-right-radius: 22px;
-}
-
-/* 4. CTA top tick line (FinalCta) */
-.cta-tick::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  width: 1px;
-  height: 48px;
-  background: linear-gradient(180deg, var(--secondary-color), transparent);
+  background: var(--ax-canvas);
+  color: var(--ax-ink);
+  font-family: var(--font-manrope-face), sans-serif;
 }
 
 /* =====================================================================
-   About Us page â€” effect helpers. Append to src/app/globals.css.
-   Named independently so they never collide with globals-additions.css.
+   Austelix 2.0: shared primitives
    ===================================================================== */
-
-/* Hero ambient glow (top-right) */
-.about-hero-glow::before {
-  content: "";
-  position: absolute;
-  top: -25%;
-  right: -8%;
-  width: 48%;
-  height: 130%;
-  background: radial-gradient(circle, rgba(199, 10, 14, 0.18), transparent 62%);
-  pointer-events: none;
-}
-
-/* Centered ambient glow (Building for the Future + Closing) */
-.about-glow-center::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, rgba(199, 10, 14, 0.26), transparent 60%);
-  pointer-events: none;
-}
-
-/* Vertical Approach spine â€” brightens top -> bottom, glowing dot at the end */
-.about-vrail {
-  position: absolute;
-  left: 26px;
-  top: 14px;
-  bottom: 14px;
-  width: 2px;
-  background: linear-gradient(
-    180deg,
-    rgba(199, 10, 14, 0.14),
-    rgba(199, 10, 14, 0.55),
-    var(--secondary-color)
-  );
-}
-@media (min-width: 768px) {
-  .about-vrail { left: 34px; }
-}
-.about-vrail::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: -3px;
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: var(--secondary-color);
-  box-shadow: 0 0 14px 3px var(--secondary-color);
-}
-
-/* Decision-gate bracket corners (echoes the AX mark) */
-.about-gate::before,
-.about-gate::after {
-  content: "";
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  z-index: 1;
-  pointer-events: none;
-}
-.about-gate::before {
-  top: -1px;
-  left: -1px;
-  border-top: 3px solid var(--secondary-color);
-  border-left: 3px solid var(--secondary-color);
-  border-top-left-radius: 20px;
-}
-.about-gate::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 3px solid var(--secondary-color);
-  border-right: 3px solid var(--secondary-color);
-  border-bottom-right-radius: 20px;
-}
-
-/* Closing top tick line */
-.about-tick::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  width: 1px;
-  height: 46px;
-  background: linear-gradient(180deg, var(--secondary-color), transparent);
-}
-
-/* @keyframes sliding{
-  0%{
-    transform: translateX(-1rem);
-  }
-  50%{
-    transform: translateX(0rem);
-    
-  }
-  100%{
-    transform: translateX(-1rem);
-  }
-} */
-@media only screen and (max-width: 768px) {
-  .bg-main {
-    background-image: url('/bg-mobile.png');
+@utility ax-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
   }
 }
+
+@utility ax-focus {
+  &:focus-visible {
+    outline: 2px solid var(--ax-brand);
+    outline-offset: 3px;
+  }
+}
+
+/* Hero field: each bar swings from disorder to its resting angle, left to right */
+.ax-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(var(--r));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ax-bar-in {
+    animation: ax-align 1100ms var(--d) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @keyframes ax-align {
+    from {
+      opacity: 0;
+      transform: rotate(calc(var(--r) - 110deg));
+    }
+  }
+}
+
+/* Scroll reveal, driven by the compositor. Browsers without view timelines
+   simply show the content. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ax-reveal {
+      animation: ax-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 220px);
+    }
+    @keyframes ax-rise {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+    }
+  }
+}
+
+@utility ax-h2 {
+  font-size: clamp(2rem, 3.7vw, 3.125rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility ax-section {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+@utility ax-h1 {
+  font-size: clamp(2.25rem, 5.3vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* Article body: styles the HTML that comes from the CMS */
+.ax-prose {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--ax-ink);
+  overflow-wrap: break-word;
+}
+.ax-prose > :first-child { margin-top: 0; }
+.ax-prose :is(p, ul, ol, blockquote, pre, figure, table) { margin-block: 1.5rem; }
+.ax-prose :is(h1, h2, h3, h4) {
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  scroll-margin-top: 7rem;
+}
+.ax-prose :is(h1, h2) { font-size: 1.875rem; margin-block: 3rem 1rem; }
+.ax-prose h3 { font-size: 1.4375rem; margin-block: 2.25rem 0.75rem; }
+.ax-prose h4 { font-size: 1.1875rem; margin-block: 2rem 0.5rem; }
+.ax-prose a {
+  color: var(--ax-brand-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ax-prose pre:focus-visible {
+  outline: 2px solid var(--ax-brand);
+  outline-offset: 3px;
+}
+.ax-prose a:hover { text-decoration-thickness: 2px; }
+.ax-prose strong { font-weight: 700; }
+.ax-prose ul { list-style: disc; padding-left: 1.5rem; }
+.ax-prose ol { list-style: decimal; padding-left: 1.5rem; }
+.ax-prose li { margin-block: 0.5rem; padding-left: 0.25rem; }
+.ax-prose li > p { margin-block: 0.25rem; }
+.ax-prose li::marker { color: var(--ax-brand); font-weight: 700; }
+.ax-prose blockquote {
+  padding: 1.5rem 1.75rem;
+  border-radius: 1rem;
+  background: var(--ax-surface-2);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.ax-prose blockquote > * { margin-block: 0; }
+.ax-prose code {
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: var(--ax-surface-2);
+  font-size: 0.875em;
+}
+.ax-prose pre {
+  overflow-x: auto;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--ax-line);
+  background: #111111;
+  color: #f5f5f5;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.ax-prose pre code { padding: 0; background: none; font-size: inherit; }
+.ax-prose img { max-width: 100%; height: auto; border-radius: 1rem; }
+.ax-prose figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--ax-ink-2); }
+.ax-prose hr { margin-block: 3rem; border-color: var(--ax-line); }
+.ax-prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 1rem; }
+.ax-prose :is(th, td) { padding: 0.75rem 1rem; border: 1px solid var(--ax-line); text-align: left; }
+.ax-prose th { background: var(--ax-surface-2); font-weight: 700; }

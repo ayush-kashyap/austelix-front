@@ -5,7 +5,7 @@
 
 export const siteConfig = {
   name: "Austelix",
-  url: "https://austelix.com",
+  url: "https://www.austelix.in",
   tagline: "Intelligent Core, Powerful Brands",
   blogPath: "/blogs",
   twitter: "@austelix",

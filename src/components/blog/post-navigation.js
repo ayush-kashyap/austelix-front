@@ -1,6 +1,24 @@
-import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+function PostLink({ post, label, icon: Icon, end = false }) {
+  return (
+    <Link
+      href={`/blogs/${post.slug}`}
+      className={cn("ax-focus group block rounded-sm py-7", end && "md:col-start-2 md:text-right")}
+    >
+      <span className={cn("flex items-center gap-2 text-sm text-ink-2", end && "md:justify-end")}>
+        {!end && <Icon size={16} aria-hidden="true" />}
+        {label}
+        {end && <Icon size={16} aria-hidden="true" />}
+      </span>
+      <span className="mt-1.5 line-clamp-2 text-xl font-bold leading-snug tracking-tight transition-colors group-hover:text-brand-text">
+        {post.title}
+      </span>
+    </Link>
+  );
+}
 
 function PostNavigation({ previous, next }) {
   if (!previous && !next) return null;
@@ -8,39 +26,10 @@ function PostNavigation({ previous, next }) {
   return (
     <nav
       aria-label="Article navigation"
-      className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-[#1A1A1A] pt-8"
+      className="grid divide-y divide-line border-y border-line md:grid-cols-2 md:gap-14 md:divide-y-0"
     >
-      {previous ? (
-        <Link
-          href={`/blogs/${previous.slug}`}
-          className="group flex flex-col gap-1 rounded-2xl border border-[#1A1A1A] bg-[#0A0A0A] p-5 transition-colors hover:border-[#C70A0E]/50"
-        >
-          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" />
-            Previous
-          </span>
-          <span className="font-semibold leading-snug transition-colors group-hover:text-secondary line-clamp-2">
-            {previous.title}
-          </span>
-        </Link>
-      ) : (
-        <span className="hidden md:block" />
-      )}
-
-      {next && (
-        <Link
-          href={`/blogs/${next.slug}`}
-          className="group flex flex-col gap-1 rounded-2xl border border-[#1A1A1A] bg-[#0A0A0A] p-5 text-right transition-colors hover:border-[#C70A0E]/50 md:items-end"
-        >
-          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            Next
-            <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-          </span>
-          <span className="font-semibold leading-snug transition-colors group-hover:text-secondary line-clamp-2">
-            {next.title}
-          </span>
-        </Link>
-      )}
+      {previous && <PostLink post={previous} label="Previous" icon={ArrowLeft} />}
+      {next && <PostLink post={next} label="Next" icon={ArrowRight} end />}
     </nav>
   );
 }

@@ -1,18 +1,19 @@
-import React from "react";
 import BlogCard from "./blog-card";
 
 function RelatedPosts({ posts }) {
   if (!posts || posts.length === 0) return null;
 
   return (
-    <section className="border-t border-[#1A1A1A] pt-12">
-      <h2 className="md:text-3xl text-2xl font-extrabold tracking-tight mb-8">
-        Related <span className="text-secondary">Articles</span>
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {posts.map((post) => (
-          <BlogCard key={post.id} blog={post} />
-        ))}
+    <section aria-labelledby="related-heading" className="ax-section bg-surface">
+      <div className="ax-container">
+        <h2 id="related-heading" className="ax-h2">
+          Related articles
+        </h2>
+        <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {posts.map((post) => (
+            <BlogCard key={post.id} blog={post} />
+          ))}
+        </div>
       </div>
     </section>
   );

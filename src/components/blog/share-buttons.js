@@ -1,9 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {  Link2, Check } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebookF, faXTwitter,faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
+
+const BUTTON =
+  "ax-focus grid h-11 w-11 cursor-pointer place-items-center rounded-[10px] border border-line text-ink transition-colors hover:border-ink-2 hover:bg-surface";
 
 function ShareButtons({ title, url }) {
   const [copied, setCopied] = useState(false);
@@ -43,7 +46,7 @@ function ShareButtons({ title, url }) {
 
   return (
     <div className="flex items-center gap-3">
-      <span className="text-sm font-semibold text-zinc-400">Share</span>
+      <span className="text-sm text-ink-2">Share</span>
       <div className="flex items-center gap-2">
         {links.map(({ label, icon: Icon, href }) => (
           <a
@@ -52,18 +55,18 @@ function ShareButtons({ title, url }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="flex items-center justify-center w-9 h-9 rounded-full border border-[#1A1A1A] text-zinc-300 transition-colors hover:border-[#C70A0E]/50 hover:text-secondary"
+            className={BUTTON}
           >
-            <FontAwesomeIcon icon={Icon} height={16} />
+            <FontAwesomeIcon icon={Icon} width={16} height={16} aria-hidden="true" />
           </a>
         ))}
         <button
           type="button"
           onClick={handleCopy}
-          aria-label="Copy link"
-          className="flex items-center justify-center w-9 h-9 rounded-full border border-[#1A1A1A] text-zinc-300 transition-colors hover:border-[#C70A0E]/50 hover:text-secondary"
+          aria-label={copied ? "Link copied" : "Copy link"}
+          className={BUTTON}
         >
-          {copied ? <Check size={16} className="text-secondary" /> : <Link2 size={16} />}
+          {copied ? <Check size={16} className="text-brand" /> : <Link2 size={16} />}
         </button>
       </div>
     </div>

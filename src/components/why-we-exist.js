@@ -1,41 +1,40 @@
-import React from 'react'
-import Image from 'next/image'
+import ArrowLink from "./arrow-link";
 
 function WhyWeExist() {
-    return (
-        <section className='relative overflow-hidden glow-radial-right xl:px-32 lg:px-24 md:px-32 px-6 md:py-16 py-8 flex flex-col gap-8'>
-            <span className='md:text-xl text-lg font-bold text-secondary'>WHY WE EXIST</span>
+  return (
+    <section aria-labelledby="why-heading" className="ax-section bg-surface font-manrope text-ink">
+      <div className="ax-container">
+        <h2
+          id="why-heading"
+          className="ax-reveal max-w-[17ch] text-[clamp(2.25rem,5.6vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.04em]"
+        >
+          Technology should <span className="text-brand">simplify</span> life, not
+          complicate it.
+        </h2>
 
-            <div className='relative grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-center mt-2'>
-                <div>
-                    <h2 className='md:text-5xl text-3xl font-extrabold leading-tight tracking-tight'>
-                        Technology should <span className='text-secondary'>simplify</span> life, not complicate it.
-                    </h2>
-
-                    <p className='text-zinc-400 md:text-base text-sm leading-loose mt-6 max-w-[48ch]'>
-                        Too many products are built around trends rather than real needs. We believe
-                        great products begin with understanding people, identifying genuine challenges,
-                        and creating solutions that deliver lasting value.
-                    </p>
-
-                    <p className='border-l-[3px] border-secondary pl-5 mt-8 font-bold md:text-lg text-base leading-snug'>
-                        Our mission is to build products that people{' '}
-                        <span className='text-secondary'>trust, rely on, and return to</span> every day.
-                    </p>
-                </div>
-
-                <div className='relative flex items-center justify-center min-h-[200px]'>
-                    <Image
-                        src='/austelix-transparent.png'
-                        width={400}
-                        height={400}
-                        alt='Austelix'
-                        className='w-[min(78%,320px)] h-auto opacity-90 drop-shadow-[0_0_40px_rgba(199,10,14,0.35)]'
-                    />
-                </div>
-            </div>
-        </section>
-    )
+        <div className="mt-12 grid gap-10 lg:mt-20 lg:grid-cols-2 lg:gap-14">
+          <p className="ax-reveal max-w-[26ch] text-2xl font-bold leading-snug tracking-tight sm:text-[1.75rem]">
+            Our mission is to build products that people trust, rely on, and return to
+            every day.
+          </p>
+          <div className="ax-reveal max-w-[60ch] space-y-5 text-[17px] leading-relaxed text-ink-2">
+            <p>
+              Too many products are built around trends rather than real needs. We believe
+              great products begin with understanding people, identifying genuine
+              challenges, and creating solutions that deliver lasting value.
+            </p>
+            <p>
+              Austelix is a product-focused company. Our approach combines thoughtful
+              strategy, practical innovation, and a deep commitment to solving real-world
+              problems. As we grow, our purpose remains unchanged: build products that make
+              a difference.
+            </p>
+            <ArrowLink href="/about-us">More about Austelix</ArrowLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export default WhyWeExist
+export default WhyWeExist;

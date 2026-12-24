@@ -1,23 +1,34 @@
-import { getAllBlogs } from "@/lib/blog";
-import { siteConfig } from "@/data/blogs";
+import { projects } from "@/data/projects";
+import { SITE_URL } from "@/data/site";
+import { fetchAllBlogs } from "@/lib/blog-api";
 
-export default function sitemap() {
-  const blogs = getAllBlogs();
+const PAGES = [
+  { path: "", changeFrequency: "monthly", priority: 1 },
+  { path: "/services", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/work", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/about-us", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/contact-us", changeFrequency: "yearly", priority: 0.8 },
+  { path: "/blogs", changeFrequency: "weekly", priority: 0.9 },
+];
 
-  const blogEntries = blogs.map((blog) => ({
-    url: `${siteConfig.url}/blogs/${blog.slug}`,
-    lastModified: new Date(blog.publishedAt),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+/** Pages, projects, and the articles that are actually published in the CMS. */
+export default async function sitemap() {
+  const blogs = await fetchAllBlogs();
 
   return [
-    {
-      url: `${siteConfig.url}/blogs`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    ...blogEntries,
+    ...PAGES.map(({ path, ...rest }) => ({ url: `${SITE_URL}${path}`, ...rest })),
+    ...projects.map(({ slug }) => ({
+      url: `${SITE_URL}/work/${slug}`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })),
+    ...blogs
+      .filter(({ slug }) => slug)
+      .map(({ slug, publishedAt }) => ({
+        url: `${SITE_URL}/blogs/${slug}`,
+        lastModified: publishedAt ? new Date(publishedAt) : undefined,
+        changeFrequency: "monthly",
+        priority: 0.7,
+      })),
   ];
 }

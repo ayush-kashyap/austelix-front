@@ -1,269 +1,48 @@
-import React from 'react'
-import { Sparkles, Rocket,Palette,ShoppingCart,Fingerprint, CodeXml, TrendingUp, Headset, Smartphone } from 'lucide-react'
+import { services, technologies } from "@/data/services";
+import ArrowLink from "./arrow-link";
 
 function WhatWeDo() {
-    
-       const services = [
-        {
-          icon: Sparkles,
-          title: "AI Solutions",
-          description: "Smart automation powered by cutting-edge AI.",
-        },
-        {
-          icon: CodeXml,
-          title: "Web Development",
-          description: "Fast, scalable websites built for growth.",
-        },
-        {
-          icon: TrendingUp,
-          title: "Digital Marketing & SEO",
-          description: "Drive traffic, rankings, and conversions.",
-        },
-        {
-          icon: Smartphone,
-          title: "App Development",
-          description: "Custom mobile apps for every platform.",
-        },
-        {
-          icon: Rocket,
-          title: "Performance Optimization",
-          description: "Boost speed, reliability, and user experience.",
-        },
-        {
-          icon: Headset,
-          title: "Support & Maintenance",
-          description: "Keeping your digital products running smoothly.",
-        },
-        {
-          icon: Palette,
-          title: "UI/UX Design",
-          description: "Crafting intuitive and engaging user experiences.",
-        },
-        {
-          icon: ShoppingCart,
-          title: "E-Commerce Solutions",
-          description: "Online stores designed to maximize sales and growth.",
-        },
-        {
-          icon: Fingerprint,
-          title: "Brand Identity",
-          description: "Creating memorable brands that stand out.",
-        },
-    ];
-    return (
-        <div
-            className=' gap-8 bg-black xl:px-32 lg:px-24 md:px-32 px-6 md:py-16 py-8 flex flex-col justify-start'
-        >
-            <span className=' text-secondary font-bold md:text-xl '>
-                WHAT WE OFFER
-            </span>
-
-            <span className='flex justify-between'>
-                <span className='md:text-4xl text-xl font-bold flex-2'>
-                    Powerful Solutions for <br />
-                    Modern <span className='text-secondary'>Businesses</span>
-                </span>
-
-                {/* <span className='flex-1 text-sm'>
-
-                We combine creativity, technology and strategy to build websites that not only look amazing but also deliver <span className='font-semibold'>measurable growth</span>.
-            </span> */}
-
-            </span>
-
-
-
-            <div
-                className='grid lg:grid-cols-2 xl:grid-cols-3 grid-cols-1 gap-4'
-            >
-
-                {
-                    services.map((service)=>{
-                    const Icon=service.icon;
-                    return <div
-                    key={service.title}
-                    className='bg-gradient-border rounded-2xl'
-                >
-                    <div
-                        className='bg-black m-0.5 h-32 rounded-2xl flex items-center'
-                    >
-                        <
-                            Icon
-                            size={60}
-                            strokeWidth={1}
-                            className='mx-8'
-                        />
-                        <div
-                            className='bg-[rgba(50,50,50,0.25)] w-full h-full rounded-br-2xl rounded-tr-2xl p-4 flex flex-col justify-center gap-2'
-                        >
-
-                            <span
-                                className='md:text-md text-sm font-bold '
-                            >
-                                {service.title}
-                            </span>
-
-                            <span className='md:text-sm text-xs'>
-                                {service.description}
-                            </span>
-                        </div>
-
-                    </div>
-
-                    </div>})
-                    
-                }
-                {/* <div
-                    className='bg-gradient-border rounded-2xl'
-                >
-                    <div
-                        className='bg-black m-0.5 h-32 rounded-2xl flex items-center'
-                    >
-                        <CodeXml
-                            size={60}
-                            strokeWidth={1}
-                            className='mx-8'
-                        />
-                        <div
-                            className='bg-[rgba(50,50,50,0.25)] w-full h-full rounded-br-2xl rounded-tr-2xl p-4 flex flex-col justify-center gap-2'
-                        >
-
-                            <span
-                                className='text-md font-bold '
-                            >
-                                Website Development
-                            </span>
-
-                            <span className='text-sm'>
-                                Applications that make your life easy not complicate it.
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-                <div
-                    className='bg-gradient-border rounded-2xl'
-                >
-                    <div
-                        className='bg-black m-0.5 h-32 rounded-2xl flex items-center'
-                    >
-                        <TrendingUp
-                            size={60}
-                            strokeWidth={1}
-                            className='mx-8'
-                        />
-                        <div
-                            className='bg-[rgba(50,50,50,0.25)] w-full h-full rounded-br-2xl rounded-tr-2xl p-4 flex flex-col justify-center gap-2'
-                        >
-
-                            <span
-                                className='text-md font-bold '
-                            >
-                                Digital Marketing & SEO
-                            </span>
-
-                            <span className='text-sm'>
-                                Applications that make your life easy not complicate it.
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div
-                    className='bg-gradient-border rounded-2xl'
-                >
-                    <div
-                        className='bg-black m-0.5 h-32 rounded-2xl flex items-center'
-                    >
-                        <Gauge
-                            size={60}
-                            strokeWidth={1}
-                            className='mx-8'
-                        />
-                        <div
-                            className='bg-[rgba(50,50,50,0.25)] w-full h-full rounded-br-2xl rounded-tr-2xl p-4 flex flex-col justify-center gap-2'
-                        >
-
-                            <span
-                                className='text-md font-bold '
-                            >
-                                Performance Optimization
-                            </span>
-
-                            <span className='text-sm'>
-                                Applications that make your life easy not complicate it.
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-                <div
-                    className='bg-gradient-border rounded-2xl'
-                >
-                    <div
-                        className='bg-black m-0.5 h-32 rounded-2xl flex items-center'
-                    >
-                        <Smartphone
-                            size={60}
-                            strokeWidth={1}
-                            className='mx-8'
-                        />
-                        <div
-                            className='bg-[rgba(50,50,50,0.25)] w-full h-full rounded-br-2xl rounded-tr-2xl p-4 flex flex-col justify-center gap-2'
-                        >
-
-                            <span
-                                className='text-md font-bold '
-                            >
-                                Mobile App Development
-                            </span>
-
-                            <span className='text-sm'>
-                                Applications that make your life easy not complicate it.
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-                <div
-                    className='bg-gradient-border rounded-2xl'
-                >
-                    <div
-                        className='bg-black m-0.5 h-32 rounded-2xl flex items-center'
-                    >
-                        <Headset
-                            size={60}
-                            strokeWidth={1}
-                            className='mx-8'
-                        />
-                        <div
-                            className='bg-[rgba(50,50,50,0.25)] w-full h-full rounded-br-2xl rounded-tr-2xl p-4 flex flex-col justify-center gap-2'
-                        >
-
-                            <span
-                                className='text-md font-bold '
-                            >
-                                Maintainance & Support
-                            </span>
-
-                            <span className='text-sm'>
-                                Applications that make your life easy not complicate it.
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div> */}
-            </div>
-
-
+  return (
+    <section aria-labelledby="services-heading" className="ax-section bg-surface font-manrope text-ink">
+      <div className="ax-container">
+        <div className="ax-reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="services-heading" className="ax-h2 max-w-[16ch]">
+            Powerful solutions for modern businesses
+          </h2>
+          <ArrowLink href="/services">See all services</ArrowLink>
         </div>
-    )
+
+        <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-x-14">
+          {services.map(({ icon: Icon, title, description }) => (
+            <li key={title} className="ax-reveal flex gap-5 border-t border-line py-5 sm:py-7 lg:py-9">
+              <Icon
+                size={26}
+                strokeWidth={1.6}
+                aria-hidden="true"
+                className="mt-0.5 shrink-0 text-brand"
+              />
+              <div>
+                <h3 className="text-xl font-bold tracking-tight">{title}</h3>
+                <p className="mt-1.5 leading-relaxed text-ink-2">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="ax-reveal mt-8 rounded-2xl bg-surface-2 px-6 py-7 sm:px-9 lg:flex lg:items-baseline lg:gap-14 lg:py-8">
+          <h3 className="shrink-0 font-bold">Technologies we work with</h3>
+          <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-2.5 text-ink-2 lg:mt-0">
+            {technologies.map((technology) => (
+              <li key={technology} className="flex items-center gap-2.5">
+                <span aria-hidden="true" className="h-3.5 w-1 -skew-x-[28deg] bg-brand" />
+                {technology}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export default WhatWeDo
+export default WhatWeDo;

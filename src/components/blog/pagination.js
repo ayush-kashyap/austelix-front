@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 function getPageList(current, total) {
@@ -25,24 +24,25 @@ function Pagination({ page, totalPages, onPageChange }) {
 
   const pages = getPageList(page, totalPages);
 
+  const button =
+    "ax-focus grid h-11 min-w-11 cursor-pointer place-items-center rounded-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+  const idle = "text-ink-2 enabled:hover:bg-surface-2 enabled:hover:text-ink";
+
   return (
-    <nav
-      aria-label="Pagination"
-      className="flex items-center justify-center gap-2 pt-4"
-    >
+    <nav aria-label="Pagination" className="flex items-center justify-center gap-1.5">
       <button
         type="button"
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}
         aria-label="Previous page"
-        className="flex items-center justify-center w-10 h-10 rounded-full border border-[#1A1A1A] text-zinc-300 transition-colors hover:border-[#C70A0E]/50 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-[#1A1A1A]"
+        className={`${button} ${idle}`}
       >
-        <ChevronLeft size={18} />
+        <ChevronLeft size={20} aria-hidden="true" />
       </button>
 
       {pages.map((p, i) =>
         p === "..." ? (
-          <span key={`gap-${i}`} className="px-2 text-zinc-600">
+          <span key={`gap-${i}`} className="px-1 text-ink-2">
             …
           </span>
         ) : (
@@ -51,11 +51,7 @@ function Pagination({ page, totalPages, onPageChange }) {
             type="button"
             onClick={() => onPageChange(p)}
             aria-current={p === page ? "page" : undefined}
-            className={`w-10 h-10 rounded-full text-sm font-medium border transition-colors ${
-              p === page
-                ? "border-[#C70A0E] bg-[#C70A0E]/15 text-secondary"
-                : "border-[#1A1A1A] text-zinc-400 hover:border-[#C70A0E]/40 hover:text-white"
-            }`}
+            className={`${button} ${p === page ? "bg-ink text-canvas" : idle}`}
           >
             {p}
           </button>
@@ -67,9 +63,9 @@ function Pagination({ page, totalPages, onPageChange }) {
         onClick={() => onPageChange(page + 1)}
         disabled={page === totalPages}
         aria-label="Next page"
-        className="flex items-center justify-center w-10 h-10 rounded-full border border-[#1A1A1A] text-zinc-300 transition-colors hover:border-[#C70A0E]/50 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-[#1A1A1A]"
+        className={`${button} ${idle}`}
       >
-        <ChevronRight size={18} />
+        <ChevronRight size={20} aria-hidden="true" />
       </button>
     </nav>
   );

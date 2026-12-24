@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
-import { Send, Check } from "lucide-react";
+import { useState } from "react";
+import { Check, ChevronDown, Send } from "lucide-react";
+import { buttonClass } from "@/components/button-link";
+import { cn } from "@/lib/utils";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -20,6 +22,35 @@ const initialState = {
   subject: SUBJECTS[0],
   message: "",
 };
+
+const CONTROL =
+  "block w-full rounded-[10px] border bg-canvas px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink-2 focus:border-ink focus:ring-1 focus:ring-ink";
+
+function controlProps(id, error) {
+  return {
+    id,
+    name: id,
+    className: cn(CONTROL, error ? "border-brand" : "border-line"),
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": error ? `${id}-error` : undefined,
+  };
+}
+
+function Field({ id, label, hint, error, children }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-bold">
+        {label} {hint && <span className="font-normal text-ink-2">{hint}</span>}
+      </label>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-sm font-semibold text-brand-text">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
 
 function ContactForm() {
   const [values, setValues] = useState(initialState);
@@ -44,6 +75,7 @@ function ContactForm() {
     const found = validate();
     if (Object.keys(found).length) {
       setErrors(found);
+      document.getElementById(Object.keys(found)[0])?.focus();
       return;
     }
     setStatus("submitting");
@@ -87,26 +119,24 @@ function ContactForm() {
     }
   };
 
-  const inputBase =
-    "w-full rounded-xl border bg-black py-3 px-4 text-sm text-white placeholder:text-zinc-600 outline-none transition-colors";
-  const ok = "border-[#1A1A1A] focus:border-[#C70A0E]/60";
-  const bad = "border-[#C70A0E]";
-
   if (status === "success") {
     return (
-      <div className="relative flex flex-col items-center justify-center text-center min-h-[420px] gap-4">
-        <div className="w-14 h-14 rounded-full bg-[#C70A0E]/10 border border-[#C70A0E]/40 flex items-center justify-center text-secondary">
-          <Check size={26} />
-        </div>
-        <h3 className="text-xl font-extrabold">Message sent</h3>
-        <p className="text-zinc-400 text-sm max-w-xs">
-          Thanks for reaching out. We&apos;ll get back to you within one to two
-          business days.
+      <div
+        role="status"
+        className="flex min-h-[420px] flex-col items-center justify-center gap-4 text-center"
+      >
+        <span className="grid h-14 w-14 place-items-center rounded-[14px] bg-brand text-white">
+          <Check size={28} aria-hidden="true" />
+        </span>
+        <h2 className="text-2xl font-extrabold tracking-tight">Message sent</h2>
+        <p className="max-w-xs leading-relaxed text-ink-2">
+          Thanks for reaching out. We&apos;ll get back to you within one to two business
+          days.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="text-sm font-semibold text-secondary hover:underline mt-1"
+          className={buttonClass({ variant: "secondary", size: "md", className: "mt-2" })}
         >
           Send another message
         </button>
@@ -115,103 +145,90 @@ function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="relative">
-      <h2 className="text-2xl font-extrabold mb-1">Send us a message</h2>
-      <p className="text-zinc-400 text-sm mb-7">
+    <form onSubmit={handleSubmit} noValidate>
+      <h2 className="text-[1.75rem] font-extrabold tracking-tight">Send us a message</h2>
+      <p className="mt-1 text-ink-2">
         We&apos;ll get back to you within one to two business days.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-zinc-300 mb-2">
-            Full name
-          </label>
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <Field id="name" label="Full name" error={errors.name}>
           <input
+            {...controlProps("name", errors.name)}
             value={values.name}
             onChange={update("name")}
-            placeholder="Mr. XYZ"
-            className={`${inputBase} ${errors.name ? bad : ok}`}
+            autoComplete="name"
           />
-          {errors.name && (
-            <p className="text-secondary text-xs mt-1.5">{errors.name}</p>
-          )}
-        </div>
-        <div>
-          <label className="block text-xs font-semibold text-zinc-300 mb-2">
-            Email
-          </label>
+        </Field>
+        <Field id="email" label="Email" error={errors.email}>
           <input
+            {...controlProps("email", errors.email)}
             type="email"
             value={values.email}
             onChange={update("email")}
-            placeholder="xyz@company.com"
-            className={`${inputBase} ${errors.email ? bad : ok}`}
+            autoComplete="email"
+            placeholder="you@company.com"
           />
-          {errors.email && (
-            <p className="text-secondary text-xs mt-1.5">{errors.email}</p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-        <div>
-          <label className="block text-xs font-semibold text-zinc-300 mb-2">
-            Company{" "}
-            <span className="text-zinc-600 font-normal">(optional)</span>
-          </label>
+        </Field>
+        <Field id="company" label="Company" hint="(optional)">
           <input
+            {...controlProps("company")}
             value={values.company}
             onChange={update("company")}
-            placeholder="Acme Inc."
-            className={`${inputBase} ${ok}`}
+            autoComplete="organization"
           />
+        </Field>
+        <Field id="subject" label="I'm reaching out about">
+          <div className="relative">
+            <select
+              {...controlProps("subject")}
+              className={cn(CONTROL, "cursor-pointer appearance-none border-line pr-11")}
+              value={values.subject}
+              onChange={update("subject")}
+            >
+              {SUBJECTS.map((s) => (
+                <option key={s} value={s} className="bg-surface text-ink">
+                  {s}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              size={18}
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-2"
+            />
+          </div>
+        </Field>
+        <div className="sm:col-span-2">
+          <Field id="message" label="Message" error={errors.message}>
+            <textarea
+              {...controlProps("message", errors.message)}
+              className={cn(
+                CONTROL,
+                "min-h-36 resize-y",
+                errors.message ? "border-brand" : "border-line"
+              )}
+              value={values.message}
+              onChange={update("message")}
+              placeholder="Tell us a little about what you have in mind"
+              rows={5}
+            />
+          </Field>
         </div>
-        <div>
-          <label className="block text-xs font-semibold text-zinc-300 mb-2">
-            I&apos;m reaching out about
-          </label>
-          <select
-            value={values.subject}
-            onChange={update("subject")}
-            className={`${inputBase} ${ok} appearance-none cursor-pointer`}
-          >
-            {SUBJECTS.map((s) => (
-              <option key={s} value={s} className="bg-black">
-                {s}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="mt-4">
-        <label className="block text-xs font-semibold text-zinc-300 mb-2">
-          Message
-        </label>
-        <textarea
-          value={values.message}
-          onChange={update("message")}
-          placeholder="Tell us a little about what you have in mind..."
-          rows={5}
-          className={`${inputBase} resize-y min-h-[130px] ${
-            errors.message ? bad : ok
-          }`}
-        />
-        {errors.message && (
-          <p className="text-secondary text-xs mt-1.5">{errors.message}</p>
-        )}
       </div>
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-7 py-3 text-sm font-bold red-shadow transition-shadow hover:shadow-[0_0_28px_rgba(199,10,14,1)] disabled:opacity-70"
+        className={buttonClass({ className: "mt-7 w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto" })}
       >
         {status === "submitting" ? "Sending..." : "Send message"}
-        <Send size={16} />
+        <Send size={17} aria-hidden="true" />
       </button>
       {errors.submit && (
-        <p className="text-secondary text-xs mt-2">{errors.submit}</p>
+        <p role="alert" className="mt-4 text-sm font-semibold text-brand-text">
+          {errors.submit}
+        </p>
       )}
     </form>
   );

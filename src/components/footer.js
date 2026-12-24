@@ -1,95 +1,88 @@
-import React from 'react'
-import Image from 'next/image'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faFacebook, faFacebookF, faInstagram, faLinkedin, faLinkedinIn } from '@fortawesome/free-brands-svg-icons'
-import Link from 'next/link'
-import { Mail, Brain, PhoneCall } from 'lucide-react'
+import Image from "next/image";
+import Link from "next/link";
+import { services } from "@/data/services";
+import { EMAIL, LOCATION, PHONE, PHONE_HREF } from "@/data/site";
+import SocialLinks from "./social-links";
 
+const PAGES = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/about-us", label: "About Us" },
+  { href: "/work", label: "Work" },
+  { href: "/blogs", label: "Blog" },
+  { href: "/contact-us", label: "Contact Us" },
+];
+
+const LINK = "ax-focus inline-block rounded-sm py-1.5 text-ink-2 transition-colors hover:text-ink";
+
+/** Always dark: the `dark` class re-scopes the theme tokens. */
 function Footer() {
-    return (
-        <div className=' xl:px-32 lg:px-24 md:px-32 px-6 md:pt-16 py-8 flex  flex-col justify-between items-center gap-8 bg-gray-50 text-black '>
-
-            <div className=' flex  flex-col justify-between lg:items-center items-start gap-8 lg:flex-row'>
-            
-                <div className=''>
-
-                    <Image src="/logo-transparent.png" alt="austelix" width={150} height={150} className=' mb-4' />
-                    <span className="lg:text-lg md:text-md text-xs font-bold">
-                        Intelligent Core, &nbsp;
-
-                        <span className="text-secondary">Powerful Brands</span>
-                    </span>
-                    <div
-                        className='flex gap-6 my-4 mx-4'
-                    >
-                        <FontAwesomeIcon icon={faFacebookF} height={30} />
-                        <FontAwesomeIcon icon={faInstagram} height={30} />
-                        <FontAwesomeIcon icon={faLinkedinIn} height={30} />
-
-
-                    </div>
-                </div>
-                <div className='lg:h-40 h-0.5 lg:w-0.5 w-40 bg-gray-900'>
-                </div>
-                <div className='flex-1'>
-
-                    <span className='text-lg font-semibold'>
-                        Quick Links
-                    </span>
-                    <div
-                        className='h-0.5 w-16 bg-secondary rounded-3xl mt-2'
-                    >
-
-                    </div>
-                    <div
-                        className='grid grid-cols-2 gap-4 mt-6'
-                    >
-                        <Link href='/'>Home</Link>
-                        <Link href='/services'>Services</Link>
-                        <Link href='/about-us'>About Us</Link>
-                        <Link href='/work'>Work</Link>
-                        {/* <Link href='/pricing'>Pricing</Link> */}
-                        <Link href='/blogs'>Blog</Link>
-                        <Link href='/contact-us'>Contact Us</Link>
-                    </div>
-                </div>
-
-                <div className='lg:h-40 h-0.5 lg:w-0.5 w-40 bg-gray-900'>
-                </div>
-                <div className='flex-1'>
-
-                    <span className='text-lg font-semibold'>
-                        Let's Talk
-                    </span>
-                    <div
-                        className='h-0.5 w-16 bg-secondary rounded-3xl mt-2 mb-4'
-                    >
-
-                    </div>
-                    <span
-                        className='text-sm '
-                    >
-                        We love to hear from Intelligent people like you
-                    </span>
-                    <div className='flex gap-4 items-center my-4'>
-                        <PhoneCall size={18} />
-                        <a href='tel:+917007583356'>
-                            +91 7007583356
-                        </a>
-                    </div>
-                    <div className='flex gap-4 items-center my-4'>
-                        <Mail size={18} />
-                        <a href='mailto:tech.austelix@gmail.com'>
-                            tech.austelix@gmail.com
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <span>
-            © 2026 Austelix | All rights reserved.
-            </span>
+  return (
+    <footer className="dark border-t border-line bg-canvas font-manrope text-ink">
+      <div className="ax-container grid grid-cols-2 gap-x-6 gap-y-10 pb-12 pt-16 lg:grid-cols-[1.5fr_0.7fr_1.5fr_1.1fr] lg:gap-14 lg:pt-20">
+        <div className="col-span-2 lg:col-span-1">
+          <Link href="/" className="ax-focus inline-flex items-center gap-3 rounded-md" aria-label="Austelix home">
+            <Image src="/logo-on-dark.png" width={76} height={44} alt="" className="h-10 w-auto" />
+            <span className="text-2xl font-extrabold tracking-[-0.03em]">Austelix</span>
+          </Link>
+          <p className="mt-5 max-w-[32ch] leading-relaxed text-ink-2">
+            Intelligent Core, Powerful Brands. We build digital products that solve real
+            problems.
+          </p>
+          <SocialLinks className="mt-6" />
         </div>
-    )
+
+        <nav aria-label="Footer">
+          <h2 className="font-bold">Company</h2>
+          <ul className="mt-3">
+            {PAGES.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className={LINK}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="font-bold">Services</h2>
+          <ul className="mt-3 xl:columns-2 xl:gap-8">
+            {services.map(({ title }) => (
+              <li key={title} className="break-inside-avoid">
+                <Link href="/services" className={LINK}>
+                  {title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="col-span-2 lg:col-span-1">
+          <h2 className="font-bold">Let&apos;s talk</h2>
+          <ul className="mt-3">
+            <li>
+              <a href={`mailto:${EMAIL}`} className={LINK}>
+                {EMAIL}
+              </a>
+            </li>
+            <li>
+              <a href={PHONE_HREF} className={LINK}>
+                {PHONE}
+              </a>
+            </li>
+            <li className="py-1.5 text-ink-2">{LOCATION}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="ax-container">
+        <p className="border-t border-line py-6 text-sm text-ink-2">
+          © 2026 Austelix. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
 }
 
-export default Footer
+export default Footer;
