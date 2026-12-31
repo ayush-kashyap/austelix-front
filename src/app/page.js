@@ -6,13 +6,17 @@ import WhatWeDo from "@/components/what-we-do";
 import OurProcess from "@/components/our-process";
 import WhatGuidesUs from "@/components/what-guides-us";
 import InsightsUpdates from "@/components/insights-updates";
+import SplitList from "@/components/split-list";
+import JsonLd from "@/components/json-ld";
 import FinalCta from "@/components/final-cta";
 import Footer from "@/components/footer";
+import { HOME_FAQS } from "@/data/faqs";
 import { pageMetadata } from "@/lib/metadata";
+import { faqPage } from "@/lib/structured-data";
 
-const title = "Austelix: Intelligent Core, Powerful Brands";
+const title = "Austelix | Software & AI Development Company in India";
 const description =
-  "Austelix builds intelligent digital products that simplify challenges and create meaningful outcomes.";
+  "Austelix designs and builds websites, mobile apps, AI solutions, and digital products that solve real problems. Based in Prayagraj, working everywhere.";
 
 export const metadata = pageMetadata({
   title,
@@ -23,6 +27,7 @@ export const metadata = pageMetadata({
 export default function Home() {
   return (
     <>
+      <JsonLd data={[faqPage(HOME_FAQS)]} />
       <Header active="home" />
       <main id="main" tabIndex={-1} className="outline-none">
         <WelcomeScreen />
@@ -32,6 +37,7 @@ export default function Home() {
         <OurProcess />
         <WhatGuidesUs />
         <InsightsUpdates />
+        <SplitList id="faq-heading" title="Austelix at a glance" items={HOME_FAQS} />
         <FinalCta />
       </main>
       <Footer />

@@ -1,15 +1,18 @@
 import { Clock, Mail, MailOpen, Map, MapPin, MessageCircle, PhoneCall } from "lucide-react";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
+import JsonLd from "@/components/json-ld";
 import PathSection from "@/components/path-section";
 import SocialLinks from "@/components/social-links";
 import SplitList from "@/components/split-list";
 import { EMAIL, LOCATION, PHONE, PHONE_HREF } from "@/data/site";
 import ContactForm from "./contact-form";
+import { CONTACT_FAQS } from "@/data/faqs";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbs, faqPage, webPage } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "Contact Us — Austelix",
+  title: "Contact Austelix | Start Your Software Project",
   description:
     "Have a problem worth solving or a product in mind? Get in touch with the Austelix team. We reply within one to two business days.",
   path: "/contact-us",
@@ -43,27 +46,16 @@ const STEPS = [
   },
 ];
 
-const FAQS = [
-  {
-    title: "What kind of projects do you take on?",
-    description:
-      "We focus on products that solve real problems, from early concepts to scaling existing platforms. If there's a meaningful challenge behind it, we're interested.",
-  },
-  {
-    title: "How quickly will I hear back?",
-    description:
-      "Typically within one to two business days. For time-sensitive matters, mention it in your message and we'll prioritize.",
-  },
-  {
-    title: "Do you work with early-stage teams?",
-    description:
-      "Yes. Some of the best products start as a rough idea. We're happy to help shape it from the ground up.",
-  },
-];
-
 export default function ContactUs() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPage({ type: "ContactPage", name: "Contact Austelix", path: "/contact-us" }),
+          breadcrumbs([{ name: "Contact Us", path: "/contact-us" }]),
+          faqPage(CONTACT_FAQS),
+        ]}
+      />
       <Header active="contact" />
       <main id="main" tabIndex={-1} className="font-manrope text-ink outline-none">
         <section aria-labelledby="page-heading" className="bg-canvas">
@@ -108,7 +100,7 @@ export default function ContactUs() {
 
         <PathSection id="next-heading" title="After you hit send" steps={STEPS} surface />
 
-        <SplitList id="faq-heading" title="Questions, answered" items={FAQS} />
+        <SplitList id="faq-heading" title="Questions, answered" items={CONTACT_FAQS} />
       </main>
       <Footer />
     </>

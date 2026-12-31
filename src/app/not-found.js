@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ErrorPage from "@/components/error-page";
 
-export const metadata = { title: "Page not found — Austelix" };
+export const metadata = { title: "Page not found | Austelix" };
 
 const LINKS = [
   { href: "/services", label: "Services" },

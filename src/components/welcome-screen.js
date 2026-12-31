@@ -14,8 +14,8 @@ function WelcomeScreen() {
             id="hero-heading"
             className="text-[clamp(1.625rem,8.4vw,4rem)] font-extrabold leading-[1.06] tracking-[-0.04em] lg:text-[clamp(3.25rem,5.3vw,4.75rem)]"
           >
-            <span className="block">We discover problems.</span>
-            <span className="block">We build solutions.</span>
+            <span className="block">We discover problems.</span>{" "}
+            <span className="block">We build solutions.</span>{" "}
             <span className="block">
               We create <span className="text-brand">impact.</span>
             </span>

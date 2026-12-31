@@ -24,9 +24,9 @@ export default async function sitemap() {
     })),
     ...blogs
       .filter(({ slug }) => slug)
-      .map(({ slug, publishedAt }) => ({
+      .map(({ slug, publishedAt, updatedAt }) => ({
         url: `${SITE_URL}/blogs/${slug}`,
-        lastModified: publishedAt ? new Date(publishedAt) : undefined,
+        lastModified: updatedAt ?? publishedAt ?? undefined,
         changeFrequency: "monthly",
         priority: 0.7,
       })),

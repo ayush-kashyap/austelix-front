@@ -5,12 +5,14 @@ import BarField from "@/components/bar-field";
 import FinalCta from "@/components/final-cta";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
+import JsonLd from "@/components/json-ld";
 import PageHero from "@/components/page-hero";
 import { projects, upcomingProjects } from "@/data/projects";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbs } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "Our Work — Austelix",
+  title: "Our Work | Products Designed & Built by Austelix",
   description:
     "Products we've designed and built. Featuring Vittarthi, a suite of 11+ free financial calculators helping every Indian plan, invest, and grow with confidence.",
   path: "/work",
@@ -35,6 +37,7 @@ function ProjectText({ project, linked }) {
 export default function Work() {
   return (
     <>
+      <JsonLd data={[breadcrumbs([{ name: "Work", path: "/work" }])]} />
       <Header active="work" />
       <main id="main" tabIndex={-1} className="font-manrope text-ink outline-none">
         <PageHero

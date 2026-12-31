@@ -4,15 +4,19 @@
  * Base URL comes from the `backend_api` env var — the CMS origin with no
  * trailing slash and no /api suffix, e.g. http://localhost:3001
  *
- * Every fetcher degrades to an empty value instead of throwing, so the
- * marketing site still renders when the CMS is unset, down, or erroring.
+ * Fetchers degrade to an empty value instead of throwing, so the marketing
+ * site still renders when the CMS is unset, down, or erroring. The exception
+ * is a single article: see fetchBlogBySlug.
  * These run in Server Components only (`backend_api` is not NEXT_PUBLIC_).
  */
 
 const BASE = (process.env.backend_api || "").replace(/\/+$/, "");
 
-/** GET a CMS endpoint, returning its `data` payload or null on any failure. */
-async function getJson(path) {
+/**
+ * GET a CMS endpoint, returning its `data` payload or null on any failure.
+ * With `strict`, a CMS that is down or erroring throws instead.
+ */
+async function getJson(path, { strict = false } = {}) {
   if (!BASE) return null;
   try {
     const res = await fetch(`${BASE}${path}`, {
@@ -20,11 +24,12 @@ async function getJson(path) {
       // Pick up CMS edits within a minute without hammering the API.
       next: { revalidate: 60 },
     });
-    if (!res.ok) return null;
+    if (!res.ok) throw new Error(`CMS answered ${res.status} for ${path}`);
     const body = await res.json();
     if (!body || body.status === false) return null;
     return body.data ?? null;
-  } catch {
+  } catch (error) {
+    if (strict) throw error;
     return null;
   }
 }
@@ -41,6 +46,7 @@ function normalise(doc) {
     readTime: doc.readTime,
     category: doc.category,
     tags: doc.tags ?? [],
+    updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : null,
     featured: doc.featured ?? false,
     // content is stored as an HTML string
     content: doc.content ?? "",
@@ -60,9 +66,15 @@ export async function fetchAllBlogs() {
   return results.map(normalise).sort(byNewest);
 }
 
-/** Single blog by slug — null if missing or the CMS is unreachable. */
+/**
+ * Single blog by slug, null if it does not exist. When the CMS is unreachable
+ * this throws on the live site: Next then keeps serving the last good page,
+ * instead of a 404 that would get the article dropped from search results.
+ */
 export async function fetchBlogBySlug(slug) {
-  const data = await getJson(`/api/blogs/get/${encodeURIComponent(slug)}`);
+  const data = await getJson(`/api/blogs/get/${encodeURIComponent(slug)}`, {
+    strict: process.env.NEXT_PHASE !== "phase-production-build",
+  });
   const doc = Array.isArray(data) ? data[0] : data;
   return doc ? normalise(doc) : null;
 }

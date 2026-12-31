@@ -2,13 +2,16 @@ import { Check } from "lucide-react";
 import FinalCta from "@/components/final-cta";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
+import JsonLd from "@/components/json-ld";
 import PageHero from "@/components/page-hero";
 import SplitList from "@/components/split-list";
 import StageList from "@/components/stage-list";
+import { TEAM } from "@/data/team";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbs, webPage } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "About Us — Austelix",
+  title: "About Austelix | Product Company & Founding Team",
   description:
     "Austelix is a product company building around real problems. Meet the founding team and see how we discover challenges, build solutions, and measure impact.",
   path: "/about-us",
@@ -71,29 +74,15 @@ const QUESTIONS = [
   "Will it remain useful over time?",
 ];
 
-const TEAM = [
-  {
-    name: "Jayesh Chaubey",
-    role: "Founding Member & CEO",
-    quote:
-      "The challenges people face continue to evolve, and so do the opportunities to solve them.",
-  },
-  {
-    name: "Ayush Kashyap",
-    role: "Founding Member & CTO",
-    quote:
-      "Every challenge is a chance to innovate, every failure a lesson, and every launch a new beginning.",
-  },
-  {
-    name: "Snehil Singh",
-    role: "Founding Member & CPO",
-    quote: "Every product we launch is another step toward that mission.",
-  },
-];
-
 export default function AboutUs() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPage({ type: "AboutPage", name: "About Austelix", path: "/about-us" }),
+          breadcrumbs([{ name: "About Us", path: "/about-us" }]),
+        ]}
+      />
       <Header active="about" />
       <main id="main" tabIndex={-1} className="font-manrope text-ink outline-none">
         <PageHero

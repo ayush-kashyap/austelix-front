@@ -4,16 +4,19 @@ import ButtonLink from "@/components/button-link";
 import FinalCta from "@/components/final-cta";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
+import JsonLd from "@/components/json-ld";
 import PageHero from "@/components/page-hero";
 import PathSection from "@/components/path-section";
 import SplitList from "@/components/split-list";
 import { consulting, engagements, services, technologies } from "@/data/services";
+import { SERVICE_FAQS } from "@/data/faqs";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbs, faqPage, serviceNodes } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
-  title: "Software Development Consulting — Austelix",
+  title: "Software Development & Consulting Services | Austelix",
   description:
-    "Austelix is a software development consultancy. We take you from strategy and architecture to production-grade, shipped code — web, mobile, APIs, and cloud.",
+    "Web and mobile app development, AI solutions, MVPs, APIs, and cloud engineering. Austelix takes you from strategy to shipped, production-grade code.",
   path: "/services",
 });
 
@@ -55,6 +58,13 @@ const STEPS = [
 export default function Services() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbs([{ name: "Services", path: "/services" }]),
+          ...serviceNodes(),
+          faqPage(SERVICE_FAQS),
+        ]}
+      />
       <Header active="services" />
       <main id="main" tabIndex={-1} className="font-manrope text-ink outline-none">
         <PageHero
@@ -187,6 +197,8 @@ export default function Services() {
             </div>
           </div>
         </section>
+
+        <SplitList id="faq-heading" title="Working with us" items={SERVICE_FAQS} />
 
         <FinalCta
           title="Let's build something worth shipping."

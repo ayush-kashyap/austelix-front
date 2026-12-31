@@ -5,9 +5,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { buttonClass } from "@/components/button-link";
 import FinalCta from "@/components/final-cta";
 import Footer from "@/components/footer";
+import JsonLd from "@/components/json-ld";
 import Header from "@/components/header";
 import { getProject, projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbs, projectNode } from "@/lib/structured-data";
 
 // Projects are all known at build time; any other slug is a 404.
 export const dynamicParams = false;
@@ -19,9 +21,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return { title: "Project not found — Austelix" };
+  if (!project) return { title: "Project not found | Austelix" };
 
-  const title = `${project.name} — Our Work — Austelix`;
+  const title = `${project.name} Case Study: ${project.category.split(" · ").at(-1)} | Austelix`;
   const description = project.seoDescription ?? project.intro;
   const { src, width, height, alt } = project.cover;
 
@@ -45,6 +47,15 @@ export default async function ProjectPage({ params }) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          projectNode(project),
+          breadcrumbs([
+            { name: "Work", path: "/work" },
+            { name, path: `/work/${project.slug}` },
+          ]),
+        ]}
+      />
       <Header active="work" />
       <main id="main" tabIndex={-1} className="font-manrope text-ink outline-none">
         <article>

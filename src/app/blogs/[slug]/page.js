@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import JsonLd from "@/components/json-ld";
 import PostCover from "@/components/blog/post-cover";
 import PostMeta from "@/components/blog/post-meta";
 import ContentRenderer from "@/components/blog/content-renderer";
@@ -20,7 +21,9 @@ import {
   fetchRelatedBlogs,
   fetchAdjacentBlogs,
 } from "@/lib/blog-api";
+import { prepareArticle } from "@/lib/article-html";
 import { DEFAULT_IMAGE } from "@/lib/metadata";
+import { articleNode, breadcrumbs } from "@/lib/structured-data";
 
 // ─── Hard data (not in DB schema) ────────────────────────────────────────────
 const SITE = {
@@ -31,15 +34,6 @@ const SITE = {
 
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Extract h2 headings from raw HTML for the Table of Contents. */
-function extractHeadings(html) {
-  if (!html) return [];
-  const matches = [
-    ...html.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([^<]+)<\/h2>/gi),
-  ];
-  return matches.map(([, id, text]) => ({ id, text: text.trim() }));
-}
-
 export async function generateStaticParams() {
   const slugs = await fetchAllSlugs();
   return slugs.map((slug) => ({ slug }));
@@ -49,13 +43,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const blog = await fetchBlogBySlug(slug);
 
-  if (!blog) return { title: "Article not found — Austelix" };
+  if (!blog) return { title: "Article not found | Austelix" };
 
   const url = `${SITE.url}/blogs/${blog.slug}`;
   const ogImage = blog.coverImage;
 
   return {
-    title: `${blog.title} — Austelix`,
+    title: `${blog.title} | Austelix`,
     description: blog.excerpt,
     keywords: blog.tags,
     authors: [{ name: DEFAULT_AUTHOR.name }],
@@ -66,7 +60,9 @@ export async function generateMetadata({ params }) {
       title: blog.title,
       description: blog.excerpt,
       siteName: SITE.name,
+      locale: "en_IN",
       publishedTime: blog.publishedAt,
+      modifiedTime: blog.updatedAt ?? blog.publishedAt,
       authors: [DEFAULT_AUTHOR.name],
       tags: blog.tags,
       images: [ogImage ? { url: ogImage, alt: blog.title } : DEFAULT_IMAGE],
@@ -94,31 +90,18 @@ export default async function BlogDetailPage({ params }) {
 
   const url = `${SITE.url}/blogs/${blog.slug}`;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: blog.title,
-    description: blog.excerpt,
-    image: blog.coverImage,
-    datePublished: blog.publishedAt,
-    dateModified: blog.publishedAt,
-    author: { "@type": "Person", name: DEFAULT_AUTHOR.name },
-    publisher: {
-      "@type": "Organization",
-      name: SITE.name,
-      logo: { "@type": "ImageObject", url: `${SITE.url}/logo-transparent.png` },
-    },
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    keywords: (blog.tags || []).join(", "),
-  };
+  const { html, headings } = prepareArticle(blog.content);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
+      <JsonLd
+        data={[
+          articleNode(blog),
+          breadcrumbs([
+            { name: "Blog", path: "/blogs" },
+            { name: blog.title, path: `/blogs/${blog.slug}` },
+          ]),
+        ]}
       />
 
       <Header active="blog" />
@@ -165,7 +148,7 @@ export default async function BlogDetailPage({ params }) {
 
           <div className="mt-12 grid gap-12 border-t border-line pt-12 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20">
             <div className="min-w-0 max-w-[44rem]">
-              <ContentRenderer content={blog.content} />
+              <ContentRenderer content={html} />
 
               {blog.tags?.length > 0 && (
                 <ul aria-label="Tags" className="mt-12 flex flex-wrap gap-x-5 gap-y-2 text-ink-2">
@@ -178,7 +161,7 @@ export default async function BlogDetailPage({ params }) {
 
             <aside className="hidden lg:block">
               <div className="sticky top-28">
-                <TableOfContents headings={extractHeadings(blog.content)} />
+                <TableOfContents headings={headings} />
               </div>
             </aside>
           </div>

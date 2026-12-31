@@ -16,7 +16,15 @@ export function pageMetadata({ title, description, path, type = "website", image
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type, url: path, siteName: SITE_NAME, title, description, images: [image] },
+    openGraph: {
+      type,
+      url: path,
+      siteName: SITE_NAME,
+      locale: "en_IN",
+      title,
+      description,
+      images: [image],
+    },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
