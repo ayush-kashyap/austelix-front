@@ -21,6 +21,7 @@ const initialState = {
   company: "",
   subject: SUBJECTS[0],
   message: "",
+  website: "", // hidden from people; see the field below
 };
 
 const CONTROL =
@@ -80,10 +81,7 @@ function ContactForm() {
     }
     setStatus("submitting");
     try {
-      // The mail route lives in the CMS backend now, not in this app. This is
-      // a Client Component, so the base URL has to come from a NEXT_PUBLIC_ var.
-      const base = (process.env.NEXT_PUBLIC_backend_api || "").replace(/\/+$/, "");
-      const response = await fetch(`${base}/api/contact/send_mail`, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -94,6 +92,7 @@ function ContactForm() {
           company: values.company,
           subject: values.subject,
           description: values.message,
+          website: values.website,
         }),
       });
 
@@ -150,6 +149,19 @@ function ContactForm() {
       <p className="mt-1 text-ink-2">
         We&apos;ll get back to you within one to two business days.
       </p>
+
+      {/* Trap for bots: people never see or reach this field */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={values.website}
+          onChange={update("website")}
+        />
+      </div>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Full name" error={errors.name}>
