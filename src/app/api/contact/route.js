@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { confirmationEmail, enquiryEmail } from "@/lib/contact-emails";
 import { sendMail } from "@/lib/mailer";
 
@@ -7,19 +8,39 @@ const MAX_LENGTH = { name: 100, email: 254, company: 150, subject: 100, descript
 // Slows down repeat senders. Kept in memory, so each server instance counts
 // separately and a restart clears it.
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-const recentByIp = new Map();
+const MAX_PER_DEVICE = 5;
+// Devices on one Wi-Fi share an IP address, so this only stops floods from
+// senders that drop the device cookie. Keep it well above MAX_PER_DEVICE.
+const MAX_PER_NETWORK = 50;
+const DEVICE_COOKIE = "ax_contact";
+const UUID_PATTERN = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const recentSends = new Map();
 
-function isRateLimited(ip) {
+function isRateLimited(deviceId, ip) {
   const now = Date.now();
-  for (const [key, times] of recentByIp) {
-    if (now - times.at(-1) > WINDOW_MS) recentByIp.delete(key);
+  for (const [key, times] of recentSends) {
+    if (now - times.at(-1) >= WINDOW_MS) recentSends.delete(key);
   }
 
-  const recent = (recentByIp.get(ip) ?? []).filter((time) => now - time < WINDOW_MS);
-  if (recent.length >= MAX_PER_WINDOW) return true;
-  recentByIp.set(ip, [...recent, now]);
+  const counters = [
+    { key: `device:${deviceId}`, max: MAX_PER_DEVICE },
+    { key: `network:${ip}`, max: MAX_PER_NETWORK },
+  ].map(({ key, max }) => ({
+    key,
+    max,
+    recent: (recentSends.get(key) ?? []).filter((time) => now - time < WINDOW_MS),
+  }));
+
+  // Blocked attempts are not counted, on either counter
+  if (counters.some(({ recent, max }) => recent.length >= max)) return true;
+  for (const { key, recent } of counters) recentSends.set(key, [...recent, now]);
   return false;
+}
+
+/** The random id this browser was given on an earlier send, or a new one. */
+function readDeviceId(cookieStore) {
+  const id = cookieStore.get(DEVICE_COOKIE)?.value;
+  return id && UUID_PATTERN.test(id) ? id : crypto.randomUUID();
 }
 
 function reply(status, detail) {
@@ -51,9 +72,19 @@ export async function POST(request) {
   if (body.website) return reply(200, "Mail sent");
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  if (isRateLimited(ip)) {
+  const cookieStore = await cookies();
+  const deviceId = readDeviceId(cookieStore);
+  if (isRateLimited(deviceId, ip)) {
     return reply(429, "Too many messages. Please try again in a few minutes.");
   }
+  // Only needed while this send still counts, so it expires with the window
+  cookieStore.set(DEVICE_COOKIE, deviceId, {
+    maxAge: WINDOW_MS / 1000,
+    path: "/api/contact",
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+  });
 
   const enquiry = { ...fields, subject: fields.subject || "General inquiry" };
   try {
